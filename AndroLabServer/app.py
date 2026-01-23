@@ -2,13 +2,14 @@ import sys
 from cheroot import wsgi
 from flask import Flask, request
 from models import User, Account
+import database
 from database import db_session
 import simplejson as json
 import socket
 
 hostname = socket.gethostname()
 ip_address = socket.gethostbyname(hostname)
-
+database.init_db()
 print("Hostname:", hostname)
 print("IP Address:", ip_address)
 
@@ -30,6 +31,7 @@ def internal_servererror(error):
 
 @app.route('/login', methods=['POST'])
 def login():
+    
     Responsemsg = "fail"
     user = request.form['username']
     u = User.query.filter(User.username == request.form["username"]).first()
